@@ -806,6 +806,3 @@ document.addEventListener("visibilitychange", () => {
 loadProg();
 render();
 void loadBundled();
-
-// Library Builder에서 ?lib=<.clib.json URL> 로 넘어오면 바로 가져오기
-(async () => { const libUrl = new URLSearchParams(location.search).get("lib"); if (!libUrl) return; try { const lib = await fetchJSON(libUrl); const bad = validateLibrary(lib); if (bad) { showToast(bad); return; } const ierr = await verifyLibrary(lib); if (ierr) { showToast(ierr); return; } await addLibraryEntries(lib.entries, "라이브러리빌더"); } catch { showToast("라이브러리 읽기 실패"); } })();
